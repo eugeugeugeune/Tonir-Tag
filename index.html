@@ -1,0 +1,909 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080b10">
+<title>TONIR TAG — Premium Detailing</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg:#080b10;
+  --panel:#101720;
+  --panel2:#151f2a;
+  --line:rgba(255,255,255,.1);
+  --text:#f4f7fb;
+  --muted:#91a0b0;
+  --blue:#19c8ef;
+  --blue2:#087ca8;
+}
+* {box-sizing:border-box}
+html {scroll-behavior:smooth}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Manrope,Arial,sans-serif;
+}
+button,input,select,textarea {font:inherit}
+button,a { -webkit-tap-highlight-color:transparent }
+a {color:inherit;text-decoration:none}
+button {cursor:pointer}
+.wrap {max-width:1180px;margin:auto;overflow:hidden}
+.container {padding-left:24px;padding-right:24px}
+.top {
+  height:82px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid var(--line);
+  padding:0 34px;
+  background:rgba(8,11,16,.9);
+}
+.logo {
+  font-size:19px;
+  font-weight:800;
+  letter-spacing:.16em;
+}
+.logo span {color:var(--blue)}
+.logo small {
+  display:block;
+  font-size:9px;
+  letter-spacing:.35em;
+  color:var(--muted);
+  font-weight:600;
+  margin-top:3px;
+}
+.top-right {display:flex;align-items:center;gap:25px}
+.top-link {font-size:12px;color:#c1cbd5}
+.top-phone {font-weight:800;font-size:13px}
+.top-phone span {color:var(--blue)}
+.menu-btn {
+  display:none;
+  background:none;
+  color:white;
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:9px 13px;
+}
+.hero {
+  min-height:650px;
+  position:relative;
+  display:flex;
+  align-items:center;
+  padding:85px 7%;
+  background:
+    linear-gradient(90deg,rgba(5,9,14,.98) 0%,rgba(5,9,14,.85) 42%,rgba(5,9,14,.1) 100%),
+    linear-gradient(0deg,#080b10 0%,transparent 35%),
+    url("https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1900&q=90") center/cover;
+}
+.hero-content {max-width:610px;position:relative;z-index:1}
+.kicker {
+  color:var(--blue);
+  font-size:11px;
+  letter-spacing:.28em;
+  font-weight:800;
+  text-transform:uppercase;
+}
+.hero h1 {
+  font-size:clamp(43px,7vw,82px);
+  line-height:.99;
+  letter-spacing:-.065em;
+  margin:23px 0;
+  font-weight:800;
+}
+.hero h1 span {
+  color:var(--blue);
+  text-shadow:0 0 35px #19c8ef55;
+}
+.hero-desc {
+  color:#c2cbd4;
+  font-size:15px;
+  line-height:1.9;
+  max-width:440px;
+}
+.hero-buttons {
+  display:flex;
+  gap:12px;
+  margin-top:32px;
+  flex-wrap:wrap;
+}
+.btn {
+  display:inline-flex;
+  justify-content:center;
+  align-items:center;
+  gap:9px;
+  padding:16px 23px;
+  border-radius:9px;
+  border:1px solid transparent;
+  background:var(--blue);
+  color:#061017;
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:.06em;
+  transition:.25s;
+}
+.btn:hover {
+  background:#69e4ff;
+  transform:translateY(-2px);
+  box-shadow:0 10px 35px #19c8ef35;
+}
+.btn-outline {
+  background:rgba(10,17,25,.5);
+  color:white;
+  border-color:#ffffff45;
+}
+.btn-outline:hover {background:#ffffff15;color:white}
+.hero-note {
+  margin-top:45px;
+  display:flex;
+  gap:28px;
+  flex-wrap:wrap;
+}
+.hero-note div {font-size:10px;color:#aab8c6;letter-spacing:.1em}
+.hero-note strong {
+  display:block;
+  color:white;
+  font-size:19px;
+  margin-bottom:3px;
+}
+.section {padding:95px 5%}
+.section-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  gap:20px;
+  margin-bottom:34px;
+}
+.section-label {
+  font-size:10px;
+  color:var(--blue);
+  letter-spacing:.28em;
+  font-weight:800;
+}
+.section h2 {
+  font-size:clamp(30px,4vw,47px);
+  line-height:1.1;
+  letter-spacing:-.045em;
+  margin:12px 0 0;
+}
+.section-intro {
+  max-width:350px;
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.8;
+}
+.services {
+  display:grid;
+  grid-template-columns:repeat(6,1fr);
+  gap:15px;
+}
+.service {
+  min-height:310px;
+  grid-column:span 2;
+  position:relative;
+  overflow:hidden;
+  border:1px solid var(--line);
+  border-radius:15px;
+  background:#101720;
+  isolation:isolate;
+}
+.service:nth-child(4),.service:nth-child(5) {grid-column:span 3}
+.service img {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  z-index:-2;
+  transition:transform .7s;
+}
+.service:hover img {transform:scale(1.07)}
+.service:after {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  background:linear-gradient(0deg,#060b11 0%,#060b11d9 24%,transparent 100%);
+}
+.service-content {
+  position:absolute;
+  left:22px;
+  right:22px;
+  bottom:22px;
+}
+.service-number {
+  color:var(--blue);
+  font-size:10px;
+  letter-spacing:.2em;
+  font-weight:800;
+}
+.service h3 {font-size:22px;margin:9px 0 5px}
+.service p {
+  font-size:11px;
+  color:#b5c1cd;
+  margin:0;
+}
+.service-bottom {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-top:17px;
+}
+.price {font-size:14px;font-weight:800}
+.arrow {
+  width:35px;
+  height:35px;
+  display:grid;
+  place-items:center;
+  border:1px solid #ffffff65;
+  border-radius:50%;
+  color:var(--blue);
+}
+.why {
+  background:
+    radial-gradient(ellipse at 10% 40%,#0a729255,transparent 35%),
+    linear-gradient(135deg,#101923,#080b10 70%);
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+}
+.why-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:55px;
+  align-items:center;
+}
+.why-photo {
+  min-height:420px;
+  border-radius:16px;
+  overflow:hidden;
+  border:1px solid var(--line);
+  background:
+    linear-gradient(0deg,#080b1080,transparent),
+    url("https://images.unsplash.com/photo-1489824904134-891ab64532f1?auto=format&fit=crop&w=1100&q=85") center/cover;
+}
+.why h2 {font-size:clamp(32px,4vw,48px);line-height:1.1}
+.why-text {color:var(--muted);font-size:13px;line-height:1.9;margin:18px 0 28px}
+.features {display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.feature {
+  border-top:1px solid #ffffff25;
+  padding-top:14px;
+}
+.feature b {font-size:14px;display:block;margin-bottom:5px}
+.feature span {font-size:11px;color:var(--muted);line-height:1.7}
+.gallery-grid {
+  display:grid;
+  grid-template-columns:1.35fr 1fr 1fr;
+  grid-template-rows:190px 190px;
+  gap:12px;
+}
+.gallery-item {
+  overflow:hidden;
+  border-radius:13px;
+  border:1px solid var(--line);
+  position:relative;
+}
+.gallery-item:first-child {grid-row:span 2}
+.gallery-item img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:.6s;
+}
+.gallery-item:hover img {transform:scale(1.06)}
+.gallery-item span {
+  position:absolute;
+  left:15px;
+  bottom:13px;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.12em;
+  text-shadow:0 2px 8px #000;
+}
+.gallery-note {font-size:10px;color:var(--muted);margin-top:13px}
+.booking-banner {
+  margin:0 5% 90px;
+  padding:48px;
+  border-radius:17px;
+  border:1px solid #1b8dad70;
+  background:
+    radial-gradient(ellipse at 90% 50%,#0e8eaf45,transparent 42%),
+    linear-gradient(120deg,#12212d,#0b1118);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:25px;
+}
+.booking-banner h2 {
+  font-size:clamp(26px,4vw,40px);
+  margin:10px 0;
+  letter-spacing:-.04em;
+}
+.booking-banner p {font-size:12px;color:var(--muted);margin:0}
+.contact-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:30px;
+}
+.contact-card {
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:15px;
+  padding:30px;
+}
+.contact-card h3 {margin:0 0 20px;font-size:21px}
+.contact-line {
+  padding:15px 0;
+  border-bottom:1px solid var(--line);
+}
+.contact-line small {
+  display:block;
+  color:var(--muted);
+  font-size:10px;
+  margin-bottom:5px;
+}
+.contact-line strong {font-size:14px}
+.contact-actions {display:grid;gap:10px;margin-top:22px}
+.map-card {
+  min-height:300px;
+  border-radius:15px;
+  border:1px solid var(--line);
+  background:
+    linear-gradient(0deg,#080b10b5,#080b1050),
+    url("https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1000&q=80") center/cover;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:25px;
+}
+.map-card h3 {font-size:25px}
+.footer {
+  padding:30px 5%;
+  border-top:1px solid var(--line);
+  display:flex;
+  justify-content:space-between;
+  gap:20px;
+  color:var(--muted);
+  font-size:10px;
+}
+.footer strong {color:white;letter-spacing:.15em}
+.modal {
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:20;
+  background:#000c;
+  backdrop-filter:blur(8px);
+  align-items:flex-end;
+  justify-content:center;
+}
+.modal.show {display:flex}
+.sheet {
+  width:min(520px,100%);
+  max-height:94vh;
+  overflow:auto;
+  padding:25px;
+  background:#101720;
+  border:1px solid #ffffff25;
+  border-radius:22px 22px 0 0;
+}
+.sheet-head {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.sheet h2 {font-size:27px;margin:15px 0 5px}
+.sheet-desc {font-size:11px;color:var(--muted);margin-bottom:20px}
+.close {
+  background:#202c37;
+  border:0;
+  color:white;
+  border-radius:50%;
+  width:36px;
+  height:36px;
+  font-size:21px;
+}
+label {
+  display:block;
+  color:#b4c0cb;
+  font-size:11px;
+  margin:13px 0 6px;
+}
+input,select,textarea {
+  width:100%;
+  border:1px solid #344250;
+  border-radius:9px;
+  padding:14px;
+  background:#0a1017;
+  color:white;
+  outline:none;
+}
+input:focus,select:focus,textarea:focus {border-color:var(--blue)}
+.form-grid {display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.form-grid>div {min-width:0}
+.form-note {font-size:10px;color:var(--muted);line-height:1.7;margin:15px 0}
+.status {
+  display:none;
+  padding:12px;
+  border-radius:9px;
+  font-size:12px;
+  margin:12px 0;
+}
+.status.show {display:block}
+.status.success {background:#123a2c;color:#b9f1d3}
+.status.error {background:#482323;color:#ffd0d0}
+.submit-btn {width:100%;margin-top:5px}
+.bottom-nav {display:none}
+
+@media(max-width:700px) {
+  .top {height:70px;padding:0 19px}
+  .top-right {display:none}
+  .menu-btn {display:block}
+  .hero {
+    min-height:680px;
+    padding:65px 24px;
+    background:
+      linear-gradient(90deg,#05090ee8,#05090e66),
+      linear-gradient(0deg,#080b10 0%,transparent 55%),
+      url("https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1100&q=85") 58% center/cover;
+  }
+  .hero h1 {font-size:53px}
+  .hero-desc {font-size:13px}
+  .hero-note {gap:19px;margin-top:35px}
+  .section {padding:70px 20px}
+  .section-top {display:block}
+  .section-intro {margin-top:15px}
+  .services {display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .service,.service:nth-child(4),.service:nth-child(5) {
+    grid-column:span 1;
+    min-height:245px;
+  }
+  .service:last-child {grid-column:1/-1}
+  .service-content {left:13px;right:13px;bottom:15px}
+  .service h3 {font-size:17px}
+  .service p {font-size:10px}
+  .price {font-size:12px}
+  .why-grid {grid-template-columns:1fr;gap:30px}
+  .why-photo {min-height:260px;order:2}
+  .features {gap:15px}
+  .gallery-grid {
+    grid-template-columns:1fr 1fr;
+    grid-template-rows:180px 145px 145px;
+  }
+  .gallery-item:first-child {grid-row:span 1;grid-column:span 2}
+  .booking-banner {
+    margin:0 20px 65px;
+    padding:27px;
+    display:block;
+  }
+  .booking-banner .btn {margin-top:22px;width:100%}
+  .contact-grid {grid-template-columns:1fr}
+  .contact-card {padding:22px}
+  .map-card {min-height:230px}
+  .footer {display:block;text-align:center;line-height:2.2;padding-bottom:85px}
+  .bottom-nav {
+    display:flex;
+    position:fixed;
+    z-index:10;
+    bottom:0;
+    left:0;
+    right:0;
+    justify-content:space-around;
+    background:#080d13ed;
+    border-top:1px solid var(--line);
+    backdrop-filter:blur(15px);
+    padding:11px 5px calc(11px + env(safe-area-inset-bottom));
+  }
+  .bottom-nav button {
+    background:none;
+    border:0;
+    color:#aab8c6;
+    font-size:9px;
+    display:grid;
+    gap:4px;
+    justify-items:center;
+  }
+  .bottom-nav b {font-size:18px;color:var(--blue)}
+}
+@media(max-width:380px) {
+  .hero h1 {font-size:44px}
+  .service {min-height:225px}
+  .service h3 {font-size:15px}
+}
+</style>
+</head>
+
+<body>
+<div class="wrap">
+
+<header class="top">
+  <a class="logo" href="#home">TONIR<span>TAG</span>
+    <small>PREMIUM DETAILING STUDIO</small>
+  </a>
+  <div class="top-right">
+    <a class="top-link" href="#services">УСЛУГИ</a>
+    <a class="top-link" href="#gallery">ГАЛЕРЕЯ</a>
+    <a class="top-link" href="#contacts">КОНТАКТЫ</a>
+    <a class="top-phone" href="tel:+79289880093"><span>✦</span> +7 928 988-00-93</a>
+  </div>
+  <button class="menu-btn" onclick="scrollToId('contacts')">Контакты</button>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="kicker">Таганрог · Детейлинг нового уровня</div>
+    <h1>БЕЗУПРЕЧНЫЙ<br>ВИД.<br><span>БЕЗ КОМПРОМИССОВ.</span></h1>
+    <p class="hero-desc">
+      Профессиональный уход за автомобилем.
+      Восстанавливаем блеск, защищаем кузов
+      и подчёркиваем характер каждой машины.
+    </p>
+    <div class="hero-buttons">
+      <button class="btn" onclick="openBooking()">ЗАПИСАТЬСЯ НА УСЛУГУ ↗</button>
+      <a class="btn btn-outline" href="#services">НАШИ УСЛУГИ</a>
+    </div>
+    <div class="hero-note">
+      <div><strong>01</strong>КАЧЕСТВО</div>
+      <div><strong>02</strong>ТОЧНОСТЬ</div>
+      <div><strong>03</strong>ЗАЩИТА</div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="services">
+  <div class="section-top">
+    <div>
+      <div class="section-label">НАШИ ВОЗМОЖНОСТИ / 01</div>
+      <h2>УХОД, КОТОРЫЙ ВИДНО</h2>
+    </div>
+    <p class="section-intro">
+      Подберём решение под состояние автомобиля,
+      ваши задачи и желаемый результат.
+    </p>
+  </div>
+
+  <div class="services">
+    <article class="service">
+      <img src="https://images.unsplash.com/photo-1632823471565-1ecdf5c6e7c2?auto=format&fit=crop&w=800&q=85" alt="Полировка автомобиля" loading="lazy">
+      <div class="service-content">
+        <div class="service-number">01 / PAINT CORRECTION</div>
+        <h3>Полировка кузова</h3>
+        <p>Глубина цвета и зеркальный блеск.</p>
+        <div class="service-bottom"><span class="price">от 12 000 ₽</span><span class="arrow">↗</span></div>
+      </div>
+    </article>
+
+    <article class="service">
+      <img src="https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=800&q=85" alt="Защитное покрытие автомобиля" loading="lazy">
+      <div class="service-content">
+        <div class="service-number">02 / CERAMIC</div>
+        <h3>Керамика</h3>
+        <p>Защита кузова и гидрофобный эффект.</p>
+        <div class="service-bottom"><span class="price">от 15 000 ₽</span><span class="arrow">↗</span></div>
+      </div>
+    </article>
+
+    <article class="service">
+      <img src="https://images.unsplash.com/photo-1601362840469-51e4d8d58785?auto=format&fit=crop&w=800&q=85" alt="Уход за салоном автомобиля" loading="lazy">
+      <div class="service-content">
+        <div class="service-number">03 / INTERIOR</div>
+        <h3>Химчистка</h3>
+        <p>Деликатная очистка интерьера.</p>
+        <div class="service-bottom"><span class="price">от 7 000 ₽</span><span class="arrow">↗</span></div>
+      </div>
+    </article>
+
+    <article class="service">
+      <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=900&q=85" alt="Автомобиль и защитная плёнка" loading="lazy">
+      <div class="service-content">
+        <div class="service-number">04 / PROTECTION FILM</div>
+        <h3>Оклейка плёнкой</h3>
+        <p>Защита лакокрасочного покрытия и стиль.</p>
+        <div class="service-bottom"><span class="price">от 5 000 ₽</span><span class="arrow">↗</span></div>
+      </div>
+    </article>
+
+    <article class="service">
+      <img src="https://images.unsplash.com/photo-1507136566006-cfc505b114fc?auto=format&fit=crop&w=900&q=85" alt="Премиальный автомобиль" loading="lazy">
+      <div class="service-content">
+        <div class="service-number">05 / FULL DETAILING</div>
+        <h3>Комплексный детейлинг</h3>
+        <p>Комплексный уход с вниманием к деталям.</p>
+        <div class="service-bottom"><span class="price">от 10 000 ₽</span><span class="arrow">↗</span></div>
+      </div>
+    </article>
+  </div>
+  <p class="gallery-note">Стоимость предварительная. Итоговая цена зависит от автомобиля и объёма работ.</p>
+</section>
+
+<section class="section why">
+  <div class="why-grid">
+    <div>
+      <div class="section-label">TONIR TAG / НАШ ПОДХОД</div>
+      <h2>ДЕТАЛИ СОЗДАЮТ ВПЕЧАТЛЕНИЕ</h2>
+      <p class="why-text">
+        Детейлинг — это не просто чистый автомобиль.
+        Это внимание к каждой поверхности, аккуратность
+        в работе и результат, который хочется рассматривать.
+      </p>
+      <div class="features">
+        <div class="feature">
+          <b>Тщательная работа</b>
+          <span>Внимание к мелочам и состоянию автомобиля.</span>
+        </div>
+        <div class="feature">
+          <b>Индивидуальный подход</b>
+          <span>Подбор услуги под конкретную задачу.</span>
+        </div>
+        <div class="feature">
+          <b>Защита автомобиля</b>
+          <span>Решения для сохранения внешнего вида.</span>
+        </div>
+        <div class="feature">
+          <b>Консультация</b>
+          <span>Поможем определиться с подходящей услугой.</span>
+        </div>
+      </div>
+    </div>
+    <div class="why-photo"></div>
+  </div>
+</section>
+
+<section class="section" id="gallery">
+  <div class="section-top">
+    <div>
+      <div class="section-label">VISUAL EXPERIENCE / 02</div>
+      <h2>МИР ДЕТЕЙЛИНГА</h2>
+    </div>
+    <p class="section-intro">
+      Примеры автомобильной эстетики.
+      Здесь можно разместить реальные фотографии работ студии.
+    </p>
+  </div>
+  <div class="gallery-grid">
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1000&q=85" alt="Спортивный автомобиль" loading="lazy">
+      <span>CAR DETAILING</span>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=700&q=85" alt="Автомобиль" loading="lazy">
+      <span>STYLE</span>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=700&q=85" alt="Детейлинг" loading="lazy">
+      <span>CARE</span>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1601362840469-51e4d8d58785?auto=format&fit=crop&w=700&q=85" alt="Автомобильный интерьер" loading="lazy">
+      <span>INTERIOR</span>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1507136566006-cfc505b114fc?auto=format&fit=crop&w=700&q=85" alt="Автомобиль" loading="lazy">
+      <span>PERFECTION</span>
+    </div>
+  </div>
+  <p class="gallery-note">
+    Изображения демонстрационные, не являются подтверждением выполненных работ TONIR TAG.
+  </p>
+</section>
+
+<div class="booking-banner">
+  <div>
+    <div class="section-label">ГОТОВЫ ПРЕОБРАЗИТЬ АВТОМОБИЛЬ?</div>
+    <h2>НАЧНЁМ С КОНСУЛЬТАЦИИ</h2>
+    <p>Оставьте заявку — обсудим вашу задачу и удобное время.</p>
+  </div>
+  <button class="btn" onclick="openBooking()">ОСТАВИТЬ ЗАЯВКУ ↗</button>
+</div>
+
+<section class="section" id="contacts">
+  <div class="section-top">
+    <div>
+      <div class="section-label">FIND US / 03</div>
+      <h2>МЫ ЖДЁМ ВАС</h2>
+    </div>
+  </div>
+
+  <div class="contact-grid">
+    <div class="contact-card">
+      <h3>TONIR TAG · ТАГАНРОГ</h3>
+      <div class="contact-line">
+        <small>АДРЕС</small>
+        <strong>Мариупольское шоссе, 39</strong>
+      </div>
+      <div class="contact-line">
+        <small>ТЕЛЕФОН</small>
+        <strong><a href="tel:+79289880093">+7 928 988-00-93</a></strong>
+      </div>
+      <div class="contact-line">
+        <small>ФОРМАТ РАБОТЫ</small>
+        <strong>По предварительной записи</strong>
+      </div>
+      <div class="contact-actions">
+        <a class="btn" href="https://yandex.ru/maps/?text=Таганрог%2C%20Мариупольское%20шоссе%2C%2039" target="_blank" rel="noopener">ПОСТРОИТЬ МАРШРУТ ↗</a>
+        <a class="btn btn-outline" href="https://yandex.ru/maps/org/tonir_tag/26866795472/gallery/" target="_blank" rel="noopener">ЯНДЕКС КАРТЫ</a>
+        <button class="btn btn-outline" onclick="openBooking()">ЗАПИСАТЬСЯ</button>
+      </div>
+    </div>
+
+    <div class="map-card">
+      <div>
+        <div class="section-label">TAGANROG · RUSSIA</div>
+        <h3>TONIR TAG</h3>
+        <p style="font-size:12px;color:#d0dbe5">Мариупольское шоссе, 39</p>
+        <a class="btn" href="https://yandex.ru/maps/?text=Таганрог%2C%20Мариупольское%20шоссе%2C%2039" target="_blank" rel="noopener">ОТКРЫТЬ КАРТУ ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <strong>TONIR TAG · PREMIUM DETAILING</strong>
+  <span>ТАГАНРОГ · МАРИУПОЛЬСКОЕ ШОССЕ, 39</span>
+</footer>
+
+</div>
+
+<nav class="bottom-nav">
+  <button onclick="scrollToId('home')"><b>⌂</b>Главная</button>
+  <button onclick="scrollToId('services')"><b>◇</b>Услуги</button>
+  <button onclick="openBooking()"><b>＋</b>Запись</button>
+  <button onclick="scrollToId('contacts')"><b>○</b>Контакты</button>
+</nav>
+
+<div class="modal" id="booking">
+  <div class="sheet">
+    <div class="sheet-head">
+      <div class="section-label">TONIR TAG / BOOKING</div>
+      <button class="close" type="button" onclick="closeBooking()">×</button>
+    </div>
+    <h2>ОСТАВИТЬ ЗАЯВКУ</h2>
+    <div class="sheet-desc">
+      Заполните форму. Администратор свяжется с вами для подтверждения.
+    </div>
+
+    <form id="bookingForm">
+      <label>Ваше имя</label>
+      <input name="name" required maxlength="100" placeholder="Как к вам обращаться">
+
+      <label>Номер телефона</label>
+      <input name="phone" type="tel" required maxlength="30" placeholder="+7 (___) ___-__-__">
+
+      <label>Выберите услугу</label>
+      <select name="service" required>
+        <option value="">Выберите услугу</option>
+        <option>Полировка</option>
+        <option>Керамика</option>
+        <option>Химчистка</option>
+        <option>Оклейка плёнкой</option>
+        <option>Комплексный детейлинг</option>
+      </select>
+
+      <div class="form-grid">
+        <div>
+          <label>Желаемая дата</label>
+          <input name="date" id="bookingDate" type="date" required>
+        </div>
+        <div>
+          <label>Время</label>
+          <select name="time" required>
+            <option value="Утро">Утро</option>
+            <option value="День">День</option>
+            <option value="Вечер">Вечер</option>
+          </select>
+        </div>
+      </div>
+
+      <label>Автомобиль и пожелания</label>
+      <textarea name="comment" rows="3" maxlength="1000" placeholder="Марка, модель, пожелания"></textarea>
+
+      <div class="status" id="formStatus" role="status"></div>
+
+      <p class="form-note">
+        Отправка заявки не означает подтверждение записи.
+        Цены предварительные. До публичного запуска необходимо согласовать
+        условия и обработку персональных данных с владельцем студии.
+      </p>
+
+      <button class="btn submit-btn" id="submitButton" type="submit">ОТПРАВИТЬ ЗАЯВКУ ↗</button>
+    </form>
+  </div>
+</div>
+
+<script>
+const SCRIPT_URL =
+"https://script.google.com/macros/s/AKfycbw5SfeQSNJZ094wMYwlOSX1hRKR6zgm0XefA_V7El_NsmsVwb8AQD-t2onBPdIwQF6EZg/exec";
+
+function scrollToId(id) {
+  document.getElementById(id).scrollIntoView({behavior:"smooth"});
+}
+
+function openBooking() {
+  document.getElementById("booking").classList.add("show");
+}
+
+function closeBooking() {
+  document.getElementById("booking").classList.remove("show");
+}
+
+document.getElementById("booking").addEventListener("click", function(e) {
+  if (e.target.id === "booking") closeBooking();
+});
+
+const dateInput = document.getElementById("bookingDate");
+const now = new Date();
+const today = new Date(now.getTime() - now.getTimezoneOffset() * 60000)
+  .toISOString().split("T")[0];
+dateInput.min = today;
+
+function showStatus(message, type) {
+  const box = document.getElementById("formStatus");
+  box.textContent = message;
+  box.className = "status show " + type;
+}
+
+document.getElementById("bookingForm").addEventListener("submit", async function(e) {
+  e.preventDefault();
+
+  const form = e.currentTarget;
+  const button = document.getElementById("submitButton");
+
+  if (!form.reportValidity()) return;
+
+  const data = new FormData(form);
+
+  const payload = {
+    name: String(data.get("name") || "").trim(),
+    phone: String(data.get("phone") || "").trim(),
+    service: String(data.get("service") || "").trim(),
+    date: String(data.get("date") || ""),
+    time: String(data.get("time") || ""),
+    comment: String(data.get("comment") || "").trim()
+  };
+
+  if (!payload.name || !payload.phone || !payload.service || !payload.date) {
+    showStatus("Пожалуйста, заполните обязательные поля.", "error");
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "ОТПРАВЛЯЕМ...";
+  showStatus("Передаём заявку...", "success");
+
+  try {
+    await fetch(SCRIPT_URL, {
+      method:"POST",
+      mode:"no-cors",
+      headers:{"Content-Type":"text/plain;charset=utf-8"},
+      body:JSON.stringify(payload)
+    });
+
+    showStatus(
+      "Запрос отправлен браузером. Проверьте Telegram и таблицу, чтобы подтвердить получение заявки.",
+      "success"
+    );
+
+    form.reset();
+    dateInput.min = today;
+
+  } catch (error) {
+    console.error(error);
+    showStatus(
+      "Не удалось отправить запрос. Проверьте интернет или позвоните по номеру +7 928 988-00-93.",
+      "error"
+    );
+  } finally {
+    button.disabled = false;
+    button.textContent = "ОТПРАВИТЬ ЗАЯВКУ ↗";
+  }
+});
+</script>
+
+</body>
+</html>
